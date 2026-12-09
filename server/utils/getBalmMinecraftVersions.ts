@@ -1,4 +1,5 @@
 import compareVersion from './compareVersion'
+import getReposiliteVersions from './getReposiliteVersions'
 
 export default async function () {
   const result = [] as string[]
@@ -11,9 +12,9 @@ export default async function () {
     '26.3': '26.3.*',
     '26.4': '26.4.*'
   }
+  const releases = await getReposiliteVersions('releases', 'net.blay09.mods', 'balm-common')
   for (const [version, classifier] of Object.entries(legacyVersions)) {
-    const versions = (await searchNexus('maven-public', 'net.blay09.mods', 'balm-common', classifier))
-      .filter(it => it.repository === 'maven-releases')
+    const versions = releases.filter(it => it.startsWith(classifier.slice(0, -1)))
     if (versions.length) {
       result.push(version)
     }
