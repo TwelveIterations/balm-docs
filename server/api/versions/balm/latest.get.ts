@@ -1,4 +1,4 @@
-import getNexusVersion from '~~/server/utils/getNexusVersion'
+import getReposiliteVersion from '~~/server/utils/getReposiliteVersion'
 
 export default defineEventHandler(async (event) => {
   const query = getQuery(event)
@@ -11,6 +11,6 @@ export default defineEventHandler(async (event) => {
   }
 
   return {
-    version: await getNexusVersion(minecraft, 'balm-common')
+    version: await getReposiliteVersion(minecraft, 'balm-common')
   }
 })

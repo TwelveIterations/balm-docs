@@ -35,8 +35,8 @@ export default defineEventHandler(async (event) => {
     neoform: await getNeoFormVersion(minecraft),
     fabric: await getFabricVersion(minecraft),
     forge: await getForgeVersion(minecraft),
-    balm: await getNexusVersion(requestedMinecraft, 'balm-common', { allowSnapshots }),
+    balm: await getReposiliteVersion(requestedMinecraft, 'balm-common', { allowSnapshots }),
     java: getJavaVersionForMinecraft(requestedMinecraft),
-    kuma: await getNexusVersion(requestedMinecraft == '1.21.1' ? '1.21.0' : requestedMinecraft, 'kuma-api-common')
+    kuma: await getReposiliteVersion(requestedMinecraft == '1.21.1' ? '1.21.0' : requestedMinecraft, 'kuma-api-common')
   }
 })
